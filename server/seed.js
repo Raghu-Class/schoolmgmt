@@ -237,7 +237,7 @@ function seed() {
     phone: '+91 40 4567 8900',
     email: 'info@greenfield.edu',
     website: 'https://greenfield.edu',
-    logo: '',
+    logo: '/img/default-logo.png',
     primary_color: '#1e40af',
     secondary_color: '#0f766e',
     accent_color: '#f59e0b',
