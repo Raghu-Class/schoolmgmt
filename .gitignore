@@ -1,0 +1,10 @@
+node_modules/
+data/
+uploads/
+coverage/
+*.log
+*.db
+*.db-wal
+*.db-shm
+.jwt-secret
+.env

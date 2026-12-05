@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>%%SCHOOL_NAME%% — Admissions Open | %%TAGLINE%%</title>
+<meta name="description" content="%%SCHOOL_NAME%% — %%TAGLINE%%. Admissions open for the new academic year. Explore academics, transport, activities and apply online. %%ADDRESS%%">
+<meta name="keywords" content="school, admissions, %%SCHOOL_NAME%%, education, school management, parent portal">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="%%BASE_URL%%/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="%%SCHOOL_NAME%% — %%TAGLINE%%">
+<meta property="og:description" content="Admissions open. Academics, transport, activities and a modern parent portal.">
+<meta property="og:url" content="%%BASE_URL%%/">
+%%OG_IMAGE%%
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="%%PRIMARY%%">
+%%FAVICON%%
+<script type="application/ld+json" nonce="%%NONCE%%">%%JSON_LD%%</script>
+<style>
+  :root { --p: %%PRIMARY%%; --a: %%ACCENT%%; --ink:#0f172a; --mut:#475569; }
+  * { box-sizing:border-box; margin:0; }
+  body { font-family:'Inter',system-ui,sans-serif; color:var(--ink); background:#fff; line-height:1.6; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+  header { position:sticky; top:0; background:rgba(255,255,255,.92); backdrop-filter:blur(8px); border-bottom:1px solid #e2e8f0; z-index:10; }
+  header .wrap { display:flex; align-items:center; gap:14px; padding:14px 24px; }
+  header img { width:42px; height:42px; border-radius:10px; object-fit:contain; }
+  .brand b { display:block; font-size:17px; }
+  .brand span { font-size:12px; color:var(--mut); }
+  header nav { margin-left:auto; display:flex; gap:22px; align-items:center; font-weight:600; font-size:14px; }
+  header nav a { color:var(--mut); text-decoration:none; }
+  header nav a:hover { color:var(--p); }
+  .btn { display:inline-block; background:var(--p); color:#fff; padding:11px 22px; border-radius:10px; font-weight:700; text-decoration:none; border:none; cursor:pointer; font-size:14.5px; }
+  .btn.alt { background:transparent; color:var(--p); border:2px solid var(--p); }
+  .hero { padding:90px 0 70px; background:linear-gradient(160deg, color-mix(in srgb,var(--p) 8%, #fff), #fff 60%); }
+  .hero h1 { font-size:clamp(30px,4.6vw,54px); letter-spacing:-.03em; line-height:1.08; max-width:16ch; }
+  .hero h1 em { color:var(--p); font-style:normal; }
+  .hero p { font-size:18px; color:var(--mut); max-width:56ch; margin:18px 0 28px; }
+  .hero .cta { display:flex; gap:12px; flex-wrap:wrap; }
+  .pill { display:inline-block; background:color-mix(in srgb,var(--a) 18%,#fff); color:#92400e; font-weight:700; font-size:12.5px; padding:6px 14px; border-radius:999px; margin-bottom:16px; }
+  section { padding:64px 0; }
+  h2 { font-size:clamp(22px,3vw,32px); letter-spacing:-.02em; margin-bottom:8px; }
+  .sub { color:var(--mut); max-width:60ch; margin-bottom:34px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; }
+  .card { border:1px solid #e2e8f0; border-radius:16px; padding:24px; background:#fff; transition:box-shadow .2s; }
+  .card:hover { box-shadow:0 12px 30px rgba(15,23,42,.08); }
+  .card .ic { width:44px; height:44px; border-radius:12px; display:grid; place-items:center; background:color-mix(in srgb,var(--p) 12%,#fff); color:var(--p); margin-bottom:14px; }
+  .card h3 { font-size:16px; margin-bottom:6px; }
+  .card p { font-size:14px; color:var(--mut); }
+  .strip { background:var(--p); color:#fff; border-radius:20px; padding:44px; display:flex; flex-wrap:wrap; gap:20px; align-items:center; justify-content:space-between; }
+  .strip h2 { color:#fff; margin:0; }
+  .strip .btn { background:#fff; color:var(--p); }
+  footer { background:#0f172a; color:#94a3b8; padding:44px 0; font-size:14px; }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:30px; justify-content:space-between; }
+  footer b { color:#fff; display:block; margin-bottom:8px; }
+  .stats { display:flex; gap:38px; flex-wrap:wrap; margin-top:44px; }
+  .stats:empty { display:none; }
+  .stats div b { font-size:30px; color:var(--p); display:block; }
+  .stats div span { color:var(--mut); font-size:13.5px; }
+  @media (max-width:760px){ header nav a.hide-m { display:none; } .hero { padding:56px 0; } .strip { padding:30px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    %%LOGO_IMG%%
+    <div class="brand"><b>%%SCHOOL_NAME%%</b><span>%%TAGLINE%%</span></div>
+    <nav>
+      <a href="#academics" class="hide-m">Academics</a>
+      <a href="#campus" class="hide-m">Campus Life</a>
+      <a href="#transport" class="hide-m">Transport</a>
+      <a href="#contact" class="hide-m">Contact</a>
+      <a class="btn" href="/app">Portal Login</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="pill">Admissions Open — Academic Year %%ACADEMIC_YEAR%%</span>
+    <h1>Where bright futures are <em>built every day</em>.</h1>
+    <p>%%SCHOOL_NAME%% blends rigorous academics with character education, world-class facilities and a safe, connected campus — powered by a modern digital experience for parents, students and staff.</p>
+    <div class="cta">
+      <a class="btn" href="/app">Apply / Sign In to Portal</a>
+      <a class="btn alt" href="#academics">Explore Academics</a>
+    </div>
+    <div class="stats">%%STATS%%</div>
+  </div>
+</section>
+
+<section id="academics">
+  <div class="wrap">
+    <h2>Academics designed for outcomes</h2>
+    <p class="sub">A structured curriculum with continuous assessment, transparent results and personalised attention for every learner.</p>
+    <div class="grid">
+      <div class="card"><div class="ic">📘</div><h3>Structured Curriculum</h3><p>Unit-wise lesson planning with clear milestones, tracked from classroom to report card.</p></div>
+      <div class="card"><div class="ic">📊</div><h3>Assessments & Results</h3><p>Term-wise examinations with instant digital report cards and progress analytics for parents.</p></div>
+      <div class="card"><div class="ic">🧭</div><h3>Holistic Development</h3><p>Sports, clubs, cultural events and field trips that build confidence beyond the classroom.</p></div>
+      <div class="card"><div class="ic">👨‍👩‍👧</div><h3>Parent Partnership</h3><p>A dedicated parent portal with attendance, results, fee receipts and instant WhatsApp updates.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="campus" style="background:#f8fafc">
+  <div class="wrap">
+    <h2>A campus that runs like clockwork</h2>
+    <p class="sub">Professional administration across admissions, staffing, attendance and finance — so educators can focus on teaching.</p>
+    <div class="grid">
+      <div class="card"><div class="ic">📝</div><h3>Seamless Admissions</h3><p>A transparent admission pipeline from enquiry to enrolment, with timely communication at every step.</p></div>
+      <div class="card"><div class="ic">✅</div><h3>Smart Attendance</h3><p>Daily attendance for students and staff, with absence alerts sent straight to parents.</p></div>
+      <div class="card"><div class="ic">💳</div><h3>Simple Fee Management</h3><p>Clear invoices, digital receipts and flexible payment tracking with gentle reminders.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="transport">
+  <div class="wrap">
+    <h2>Safe & punctual transport</h2>
+    <p class="sub">GPS-era discipline: well-planned routes, trained drivers and attendants, and proactive delay alerts on WhatsApp.</p>
+    <div class="grid">
+      <div class="card"><div class="ic">🚌</div><h3>Optimised Routes</h3><p>Carefully scheduled stops with capacity planning and published pick-up & drop timings.</p></div>
+      <div class="card"><div class="ic">🦺</div><h3>Safety First</h3><p>Verified drivers, trained attendants and emergency contact protocols on every vehicle.</p></div>
+      <div class="card"><div class="ic">💬</div><h3>Instant Alerts</h3><p>Route changes and delay notifications delivered to parents on WhatsApp in seconds.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="strip">
+      <div><h2>Ready to join %%SCHOOL_NAME%%?</h2><p>Start the admission process today — it takes less than five minutes.</p></div>
+      <a class="btn" href="/app">Open the Portal</a>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div><b>%%SCHOOL_NAME%%</b><span>%%TAGLINE%%</span></div>
+    %%FOOTER_CONTACT%%
+  </div>
+</footer>
+</body>
+</html>
