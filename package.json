@@ -4,9 +4,11 @@
   "description": "Complete school management system with RBAC, admissions, attendance, exams, fees, transport and parent portal",
   "main": "server/index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node server/index.js",
-    "seed": "node server/seed.js"
+    "seed": "node server/seed.js",
+    "lint": "eslint .",
+    "test": "node --test --test-concurrency=1 test/*.test.js",
+    "check": "npm run lint && npm test"
   },
   "repository": {
     "type": "git",
@@ -22,9 +24,18 @@
   "dependencies": {
     "bcryptjs": "^3.0.3",
     "better-sqlite3": "^13.2.0",
-    "cookie-parser": "^1.4.7",
     "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
     "jsonwebtoken": "^9.0.3",
     "multer": "^2.5.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22.0.0"
   }
 }

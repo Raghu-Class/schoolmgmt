@@ -12,23 +12,11 @@
 <meta property="og:title" content="%%SCHOOL_NAME%% — %%TAGLINE%%">
 <meta property="og:description" content="Admissions open. Academics, transport, activities and a modern parent portal.">
 <meta property="og:url" content="%%BASE_URL%%/">
-<meta property="og:image" content="%%BASE_URL%%%%LOGO%%">
+%%OG_IMAGE%%
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="%%PRIMARY%%">
-<link rel="icon" href="%%LOGO%%">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "School",
-  "name": "%%SCHOOL_NAME%%",
-  "slogan": "%%TAGLINE%%",
-  "url": "%%BASE_URL%%/",
-  "logo": "%%BASE_URL%%%%LOGO%%",
-  "telephone": "%%PHONE%%",
-  "email": "%%EMAIL%%",
-  "address": { "@type": "PostalAddress", "streetAddress": "%%ADDRESS%%" }
-}
-</script>
+%%FAVICON%%
+<script type="application/ld+json" nonce="%%NONCE%%">%%JSON_LD%%</script>
 <style>
   :root { --p: %%PRIMARY%%; --a: %%ACCENT%%; --ink:#0f172a; --mut:#475569; }
   * { box-sizing:border-box; margin:0; }
@@ -66,6 +54,7 @@
   footer .wrap { display:flex; flex-wrap:wrap; gap:30px; justify-content:space-between; }
   footer b { color:#fff; display:block; margin-bottom:8px; }
   .stats { display:flex; gap:38px; flex-wrap:wrap; margin-top:44px; }
+  .stats:empty { display:none; }
   .stats div b { font-size:30px; color:var(--p); display:block; }
   .stats div span { color:var(--mut); font-size:13.5px; }
   @media (max-width:760px){ header nav a.hide-m { display:none; } .hero { padding:56px 0; } .strip { padding:30px; } }
@@ -74,7 +63,7 @@
 <body>
 <header>
   <div class="wrap">
-    <img src="%%LOGO%%" alt="%%SCHOOL_NAME%% logo" onerror="this.style.display='none'">
+    %%LOGO_IMG%%
     <div class="brand"><b>%%SCHOOL_NAME%%</b><span>%%TAGLINE%%</span></div>
     <nav>
       <a href="#academics" class="hide-m">Academics</a>
@@ -88,19 +77,14 @@
 
 <section class="hero">
   <div class="wrap">
-    <span class="pill">Admissions Open — Academic Year 2025–26</span>
+    <span class="pill">Admissions Open — Academic Year %%ACADEMIC_YEAR%%</span>
     <h1>Where bright futures are <em>built every day</em>.</h1>
     <p>%%SCHOOL_NAME%% blends rigorous academics with character education, world-class facilities and a safe, connected campus — powered by a modern digital experience for parents, students and staff.</p>
     <div class="cta">
       <a class="btn" href="/app">Apply / Sign In to Portal</a>
       <a class="btn alt" href="#academics">Explore Academics</a>
     </div>
-    <div class="stats">
-      <div><b>1,400+</b><span>Students</span></div>
-      <div><b>90+</b><span>Expert Educators</span></div>
-      <div><b>100%</b><span>Board Pass Rate</span></div>
-      <div><b>15+</b><span>Clubs & Sports</span></div>
-    </div>
+    <div class="stats">%%STATS%%</div>
   </div>
 </section>
 
@@ -153,9 +137,7 @@
 <footer id="contact">
   <div class="wrap">
     <div><b>%%SCHOOL_NAME%%</b><span>%%TAGLINE%%</span></div>
-    <div><b>Visit</b><span>%%ADDRESS%%</span></div>
-    <div><b>Call</b><span>%%PHONE%%</span></div>
-    <div><b>Email</b><span>%%EMAIL%%</span></div>
+    %%FOOTER_CONTACT%%
   </div>
 </footer>
 </body>

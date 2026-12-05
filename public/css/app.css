@@ -245,8 +245,8 @@ input[type="color"].input { padding: 3px; height: 40px; cursor: pointer; }
 .att-btn { border: 1.5px solid var(--border); background: var(--surface); border-radius: 8px; padding: 5px 10px; font-size: 12px; font-weight: 700; cursor: pointer; color: var(--text-muted); }
 .att-btn.on-P { background: #16a34a; border-color: #16a34a; color: #fff; }
 .att-btn.on-A { background: #dc2626; border-color: #dc2626; color: #fff; }
-.att-btn.on-L { background: #d97706; border-color: #d97706; color: #fff; }
-.att-btn.on-V { background: #7c3aed; border-color: #7c3aed; color: #fff; }
+.att-btn.on-L, .att-btn.on-LT { background: #d97706; border-color: #d97706; color: #fff; }
+.att-btn.on-V, .att-btn.on-LV { background: #7c3aed; border-color: #7c3aed; color: #fff; }
 
 /* calendar mini grid */
 .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
@@ -301,11 +301,24 @@ body.dark .cal .day.late { background: #451a03; } body.dark .cal .day.leave { ba
 .report-head { background: linear-gradient(120deg, var(--primary), var(--secondary)); color: #fff; padding: 20px 24px; }
 .grade-pill { display: inline-grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; font-weight: 800; font-size: 16px; background: var(--surface-2); border: 1px solid var(--border); }
 
-/* print */
+/* print — always force light tokens so dark mode never prints light text on white paper */
 @media print {
-  .sidebar, .topbar, .toolbar, .btn, #toasts { display: none !important; }
-  .main { margin: 0; }
-  body { background: #fff; }
+  :root, body.dark {
+    --bg: #fff; --surface: #fff; --surface-2: #f8fafc;
+    --text: #0f172a; --text-muted: #475569; --border: #cbd5e1;
+    --shadow: none; --shadow-lg: none;
+  }
+  .sidebar, .topbar, .toolbar, .tabs, .btn, #toasts, .modal-backdrop, .backdrop, .no-print { display: none !important; }
+  .main { margin: 0 !important; }
+  .content { padding: 0 !important; }
+  body, body.dark { background: #fff !important; color: #0f172a !important; }
+  .card { box-shadow: none !important; break-inside: avoid; }
+  .grid.two { grid-template-columns: 1fr !important; }
+  .report-head { background: #f1f5f9 !important; color: #0f172a !important; }
+  .cal .day.present { background: #dcfce7 !important; color: #15803d !important; }
+  .cal .day.absent { background: #fee2e2 !important; color: #b91c1c !important; }
+  .cal .day.late { background: #fef3c7 !important; color: #b45309 !important; }
+  .cal .day.leave { background: #ede9fe !important; color: #6d28d9 !important; }
 }
 
 /* ============ Responsive ============ */
