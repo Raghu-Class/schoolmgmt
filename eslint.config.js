@@ -27,7 +27,7 @@ module.exports = [
     ignores: ['node_modules/**', 'data/**', 'uploads/**', 'coverage/**'],
   },
   {
-    files: ['server/**/*.js', 'test/**/*.js', 'eslint.config.js'],
+    files: ['server/**/*.js', 'scripts/**/*.js', 'test/**/*.js', 'eslint.config.js'],
     languageOptions: {
       ecmaVersion: 2024,
       sourceType: 'commonjs',

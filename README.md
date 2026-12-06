@@ -146,6 +146,45 @@ Every `/api/*` request (except `POST /auth/login`, `GET /settings/branding`, `GE
 
 GitHub Actions (`.github/workflows/ci.yml`) runs `npm ci`, `npm run lint`, and `npm test` on **Node 22 and Node 24** for pushes and pull requests to `main` (required status checks: `test (22)`, `test (24)`).
 
+## Deployment
+
+### Netlify (`netlify.app`) + a persistent Node backend
+
+> **Important:** Netlify hosts static files and ephemeral serverless functions — it **cannot** run a persistent SQLite database on its own. Deploy the backend to a Node host with a persistent disk (Render, Railway, Fly.io, or a VPS) first, then point Netlify at it. Netlify serves `css/js/img` and `/app` from its CDN and same-origin proxies `/api/*`, `/uploads/*`, `/robots.txt`, `/sitemap.xml`, and `/` (the SEO landing page) to your backend, so no CORS changes are needed.
+
+**Step 1 — Deploy the backend (Dockerfile included):**
+```bash
+docker build -t schoolmgmt .
+docker run -d --name schoolmgmt -p 3000:3000 \
+  -e JWT_SECRET="$(node -e "console.log(require('crypto').randomBytes(32).toString('hex'))")" \
+  -e PUBLIC_BASE_URL="https://your-site.netlify.app" \
+  -e TRUST_PROXY=2 \
+  -e SCHOOL_TIMEZONE="Asia/Kolkata" \
+  -v schoolmgmt-data:/app/data \
+  -v schoolmgmt-uploads:/app/uploads \
+  schoolmgmt
+```
+- On **Render**: New → Web Service → Docker, attach a **persistent disk** mounted at `/app/data` (and `/app/uploads`), set `DB_PATH=/app/data/school.db`, `UPLOAD_DIR=/app/uploads`, `JWT_SECRET`, `PUBLIC_BASE_URL`. Free instances have ephemeral disks — use a plan with persistent storage so records survive restarts.
+- On **Railway / Fly.io**: deploy from the repo Dockerfile, attach a volume at `/app/data`, set the same env vars.
+- `TRUST_PROXY`: count proxy hops between the browser and Node. Use `1` when exposing the backend directly; when traffic goes browser → Netlify proxy → host proxy (Render/Cloudflare) → Node, use `2` (or a CIDR allowlist) so login rate limiting keys on the real client IP. Check your host's docs.
+- Leave `SEED_DEMO` unset. On first boot, copy the one-time temporary admin password from the backend logs and sign in at `https://<backend-host>/app` once to verify `/api/health` and login work.
+
+**Step 2 — Connect Netlify:**
+1. Netlify → **Add new site → Import an existing project → GitHub** → select `Raghu-Class/schoolmgmt` (`main`).
+2. Build settings come from `netlify.toml`: build command `node scripts/build-netlify.js`, publish directory `dist-netlify`, Node `22`.
+3. Under **Site configuration → Environment variables**, add:
+   - `BACKEND_ORIGIN` = your backend HTTPS origin, e.g. `https://schoolmgmt-api.onrender.com` (no trailing slash, no path).
+4. Deploy. Set `PUBLIC_BASE_URL` on the backend to your final Netlify/custom domain so canonical, Open Graph, and `sitemap.xml` URLs match.
+
+If `BACKEND_ORIGIN` is omitted, the Netlify build still succeeds with a warning, but sign-in and API calls will not work until it is set and redeployed.
+
+### Standalone Node host (no Netlify)
+`server/index.js` already serves the landing page, SPA, uploads, and API from one process:
+```bash
+npm ci
+NODE_ENV=production JWT_SECRET="<64-hex-chars>" PUBLIC_BASE_URL="https://school.example.edu" npm start
+```
+
 ## Project layout
 
 ```

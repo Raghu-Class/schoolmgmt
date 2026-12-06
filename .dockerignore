@@ -1,0 +1,15 @@
+node_modules
+data
+uploads
+dist-netlify
+.netlify
+coverage
+test
+.git
+.github
+.env
+.env.*
+!.env.example
+*.log
+Dockerfile
+.dockerignore
